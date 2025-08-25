@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/style.css">
+    <title>AlcaDrink</title>
+  </head>
+  <body>
+    <header>
+      <div class="logo">AlcaDrink 🍹</div>
+      <nav>
+        <a href="/"><button>Get Random Alcoholic Drink</button></a>
+        <a href="/non-alcoholic"><button>Get Random Non-Alcoholic Drink</button></a>
+      </nav>
+    </header>
+
+    <% if (error) { %>
+      <p style="color:red"><%= error %></p>
+    <% } %>
+
+    <% if (data) { %>
+  <div class="drink-container">
+    <div class="left-panel">
+      <img src="<%= data.strDrinkThumb %>" alt="<%= data.strDrink %>">
+    </div>
+
+    <div class="right-panel">
+      <h2><%= data.strDrink %></h2>
+      <p><%= data.strInstructions %></p>
+
+      <h3>Ingredients</h3>
+      <ul class="ingredients-list">
+        <% for (let i = 1; i <= 15; i++) { %>
+          <% if (data["strIngredient" + i]) { %>
+            <li>
+              <%= data["strMeasure" + i] ? data["strMeasure" + i] : "" %>
+              <%= data["strIngredient" + i] %>
+            </li>
+          <% } %>
+        <% } %>
+      </ul>
+    </div>
+  </div>
+<% } %>
+
+  </body>
+</html>
